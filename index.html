@@ -2,40 +2,56 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>Ismoiljon Masharipov</title>
+<title>Ismoiljon Masharipov · Portfolio</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <style>
-body{margin:0;background:#fff;color:#16131f;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:1.0625rem;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
-main{max-width:34rem;margin:0 auto;padding:3rem 1.5rem}
+:root{--ink:#161b29;--mute:#565d6e;--line:#dde1ea;--blue:#2c50a8}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:1.0625rem;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
+main{max-width:60rem;margin:0 auto;padding:3rem 1.5rem 4rem}
 h1{margin:0;font-size:2rem;line-height:1.25;letter-spacing:-.02em}
-p{margin:.25rem 0 0;color:#555}
-h2{margin:2rem 0 .25rem;font-size:1.125rem;color:#5b34d6}
-label{display:block;margin-top:2rem;font-weight:700}
-select{width:100%;margin-top:.35rem;padding:.7rem;font:inherit;border:1px solid #cfcbdc;border-radius:.5rem;background:#fff}
-a{display:block;padding:.8rem 0;border-bottom:1px solid #e4e0ef;color:#16131f;text-decoration:none;font-weight:600}
-a:hover,a:focus-visible{color:#5b34d6}
+p{margin:.25rem 0 0;color:var(--mute)}
+fieldset{border:0;margin:2.5rem 0 0;padding:0;min-width:0}
+legend,h2{font-size:1.125rem;font-weight:700;color:var(--blue);margin:0 0 .9rem;padding:0}
+.vs{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem}
+.v{position:relative;display:block;cursor:pointer}
+.v input{position:absolute;opacity:0;inset:0}
+.v span{display:block}
+.v .im{height:13rem;border:1px solid var(--line);border-radius:.5rem;overflow:hidden;background:#f3f5fa}
+.v img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.v b{display:block;margin-top:.6rem}
+.v small{display:block;color:var(--mute);font-size:.9375rem;line-height:1.45}
+.v input:checked+.im{outline:3px solid var(--blue);outline-offset:2px}
+.v input:checked~b{color:var(--blue)}
+.v input:focus-visible+.im{outline:3px dashed var(--blue);outline-offset:2px}
+.go{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.go a{padding:.8rem 1.5rem;border-radius:.5rem;font-weight:700;text-decoration:none;background:var(--blue);color:#fff}
+.go a+a{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue)}
+h2{margin-top:3rem}
+ul{list-style:none;margin:0;padding:0}
+li a{display:block;padding:.75rem 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;font-weight:600}
+li a:hover{color:var(--blue)}
+@media(max-width:44rem){.vs{grid-template-columns:1fr 1fr}.v .im{height:11rem}.go a{flex:1 1 100%;text-align:center}}
 </style>
 </head>
 <body><main>
 <h1>Ismoiljon Masharipov</h1>
-<p>풀스택 · AI 엔지니어 / <span lang="en">Full-Stack &amp; AI Engineer</span></p>
-<label for="v">포트폴리오 버전 / <span lang="en">Portfolio version</span></label>
-<select id="v">
-<option value="v3">v3 · 사진 표지 / Photo cover (8 pages)</option>
-<option value="v2">v2 · 간결형 / Clean (7 pages)</option>
-<option value="v1">v1 · 슬라이드 / Slides (14 pages)</option>
-</select>
-<a id="ko" href="v3/ko.pdf">포트폴리오 (한국어)</a>
-<a id="en" lang="en" href="v3/en.pdf">Portfolio (English)</a>
-<h2>지원서와 이력서</h2>
-<a href="apply-ko.pdf">지원서 (PDF, 3장)</a>
-<a href="resume-ko.pdf">이력서</a>
-<a lang="en" href="resume-en.pdf">Résumé (English)</a>
+<p>풀스택 · 백엔드 · AI 엔지니어 / <span lang="en">Full-Stack · Backend · AI Engineer</span></p>
+<fieldset><legend>포트폴리오 버전 선택 / <span lang="en">Choose a version</span></legend>
+<div class="vs">
+<label class="v"><input type="radio" name="v" value="v4" checked><span class="im"><img src="v4/cover.jpg" alt=""></span><b>v4 최신 / Latest</b><small>한 장 요약과 차트, 7쪽</small></label>
+<label class="v"><input type="radio" name="v" value="v3"><span class="im"><img src="v3/cover.jpg" alt=""></span><b>v3 사진 표지 / Photo cover</b><small>큰 사진 표지, 8쪽</small></label>
+<label class="v"><input type="radio" name="v" value="v2"><span class="im"><img src="v2/cover.jpg" alt=""></span><b>v2 간결형 / Clean</b><small>증명사진, 7쪽</small></label>
+<label class="v"><input type="radio" name="v" value="v1"><span class="im"><img src="v1/cover.jpg" alt=""></span><b>v1 슬라이드 / Slides</b><small>발표용 가로형, 14쪽</small></label>
+</div></fieldset>
+<div class="go"><a id="ko" href="v4/ko.pdf">한국어로 보기</a><a id="en" lang="en" href="v4/en.pdf">Open in English</a></div>
+<h2>지원서와 이력서 / <span lang="en">Application and résumé</span></h2>
+<ul><li><a href="apply-ko.pdf">지원서 (3쪽)</a></li><li><a href="resume-ko.pdf">이력서</a></li><li><a lang="en" href="resume-en.pdf">Résumé (English)</a></li></ul>
 </main>
 <script>
-const s=document.getElementById('v');
-function pick(v){if(![...s.options].some(o=>o.value===v))v='v3';s.value=v;for(const l of ['ko','en'])document.getElementById(l).href=v+'/'+l+'.pdf';}
-s.addEventListener('change',()=>{pick(s.value);history.replaceState(null,'','?v='+s.value)});
-pick(new URLSearchParams(location.search).get('v'));
+const all=[...document.querySelectorAll('input[name=v]')];
+function show(v){const r=all.find(x=>x.value===v)||all[0];r.checked=true;for(const l of ['ko','en'])document.getElementById(l).href=r.value+'/'+l+'.pdf';return r.value}
+all.forEach(r=>r.addEventListener('change',()=>history.replaceState(null,'','?v='+show(r.value))));
+show(new URLSearchParams(location.search).get('v'));
 </script>
 </body></html>
