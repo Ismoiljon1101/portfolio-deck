@@ -5,23 +5,37 @@
 <title>Ismoiljon Masharipov</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <style>
-body{margin:0;background:#fff;color:#1b1b1b;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:1.0625rem;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
-main{max-width:34rem;margin:0 auto;padding:4rem 1.5rem}
-h1{margin:0;font-size:2rem;line-height:1.25;color:#1a3353;letter-spacing:-.02em}
-p{margin:.5rem 0 2rem;color:#555}
-h2{margin:2rem 0 .25rem;font-size:1.125rem;color:#1a3353}
-a{display:block;padding:.8rem 0;border-bottom:1px solid #d9d9d9;color:#1b1b1b;text-decoration:none;font-weight:600}
-a:hover,a:focus-visible{color:#a84818}
+body{margin:0;background:#fff;color:#16131f;font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:1.0625rem;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
+main{max-width:34rem;margin:0 auto;padding:3rem 1.5rem}
+h1{margin:0;font-size:2rem;line-height:1.25;letter-spacing:-.02em}
+p{margin:.25rem 0 0;color:#555}
+h2{margin:2rem 0 .25rem;font-size:1.125rem;color:#5b34d6}
+label{display:block;margin-top:2rem;font-weight:700}
+select{width:100%;margin-top:.35rem;padding:.7rem;font:inherit;border:1px solid #cfcbdc;border-radius:.5rem;background:#fff}
+a{display:block;padding:.8rem 0;border-bottom:1px solid #e4e0ef;color:#16131f;text-decoration:none;font-weight:600}
+a:hover,a:focus-visible{color:#5b34d6}
 </style>
 </head>
 <body><main>
 <h1>Ismoiljon Masharipov</h1>
 <p>풀스택 · AI 엔지니어 / <span lang="en">Full-Stack &amp; AI Engineer</span></p>
-<h2>한국어</h2>
+<label for="v">포트폴리오 버전 / <span lang="en">Portfolio version</span></label>
+<select id="v">
+<option value="v3">v3 · 사진 표지 / Photo cover (8 pages)</option>
+<option value="v2">v2 · 간결형 / Clean (7 pages)</option>
+<option value="v1">v1 · 슬라이드 / Slides (14 pages)</option>
+</select>
+<a id="ko" href="v3/ko.pdf">포트폴리오 (한국어)</a>
+<a id="en" lang="en" href="v3/en.pdf">Portfolio (English)</a>
+<h2>지원서와 이력서</h2>
 <a href="apply-ko.pdf">지원서 (PDF, 3장)</a>
 <a href="resume-ko.pdf">이력서</a>
-<a href="ko.pdf">포트폴리오</a>
-<h2 lang="en">English</h2>
-<a lang="en" href="resume-en.pdf">Résumé</a>
-<a lang="en" href="en.pdf">Portfolio</a>
-</main></body></html>
+<a lang="en" href="resume-en.pdf">Résumé (English)</a>
+</main>
+<script>
+const s=document.getElementById('v');
+function pick(v){if(![...s.options].some(o=>o.value===v))v='v3';s.value=v;for(const l of ['ko','en'])document.getElementById(l).href=v+'/'+l+'.pdf';}
+s.addEventListener('change',()=>{pick(s.value);history.replaceState(null,'','?v='+s.value)});
+pick(new URLSearchParams(location.search).get('v'));
+</script>
+</body></html>
